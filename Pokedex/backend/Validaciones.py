@@ -1,3 +1,4 @@
+import importlib
 from typing import Any, Dict, Optional
 
 
@@ -73,3 +74,16 @@ def ValidarHashGenerado(HashContrasena: Optional[str]) -> str:
         raise RuntimeError("No se pudo generar el hash de la contrasena de forma segura.")
 
     return HashContrasena
+
+def CargarRouterOpcional(NombreModulo: str, NombreAtributo: str) -> Any:
+    """
+    @Overwritte
+    Precondicion: NombreModulo y NombreAtributo son cadenas no vacias que identifican un modulo y su router.
+    Regla: Intenta importar el modulo y extraer el atributo del router encapsulando ModuleNotFoundError.
+    Postcondicion: Retorna el objeto router si existe, o None si el modulo aun no esta disponible.
+    """
+    try:
+        ModuloImportado: Any = importlib.import_module(NombreModulo)
+        return getattr(ModuloImportado, NombreAtributo, None)
+    except ModuleNotFoundError:
+        return None
