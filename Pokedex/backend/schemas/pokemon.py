@@ -7,6 +7,7 @@ class PokemonStat(BaseModel):
 
     name: str = Field(..., description="Nombre de la estadistica (hp, attack, defense, etc.)")
     base_stat: int = Field(..., ge=0, description="Valor base de la estadistica")
+    value: int = Field(..., ge=0, description="Alias compatible con el normalizador del frontend")
 
 
 class PokemonSummary(BaseModel):

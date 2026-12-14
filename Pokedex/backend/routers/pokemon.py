@@ -88,6 +88,7 @@ def _parse_pokemon_detail(data: Dict[str, Any]) -> PokemonDetail:
         PokemonStat(
             name=str(entry["stat"]["name"]),
             base_stat=int(entry.get("base_stat", 0)),
+            value=int(entry.get("base_stat", 0)),
         )
         for entry in data.get("stats", [])
         if isinstance(entry, dict) and isinstance(entry.get("stat"), dict) and entry["stat"].get("name")
