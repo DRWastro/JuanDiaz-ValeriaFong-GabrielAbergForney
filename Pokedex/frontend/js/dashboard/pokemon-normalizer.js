@@ -46,6 +46,6 @@ export function normalizePokemonList(payload) {
 
 export function hasDetailData(pokemon) {
   return Boolean(
-    pokemon && (pokemon.types.length || pokemon.abilities.length || pokemon.stats.length),
+    pokemon && (pokemon.abilities.length || pokemon.stats.length),
   );
 }

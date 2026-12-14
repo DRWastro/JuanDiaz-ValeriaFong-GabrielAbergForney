@@ -45,6 +45,7 @@ def Main(EjecutarServidor: bool = False) -> FastAPI:
 
 
 AplicacionFastAPI: FastAPI = Main(EjecutarServidor=False)
+app: FastAPI = AplicacionFastAPI
 
 
 if __name__ == "__main__":

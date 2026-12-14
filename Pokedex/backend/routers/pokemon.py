@@ -8,13 +8,37 @@ from fastapi import APIRouter, HTTPException, Query, status
 from schemas.pokemon import PokemonDetail, PokemonStat, PokemonSummary
 
 POKEAPI_BASE_URL = "https://pokeapi.co/api/v2/pokemon"
-REQUEST_TIMEOUT = httpx.Timeout(10.0, connect=5.0)
-MAX_CONCURRENT_REQUESTS = 10
+REQUEST_TIMEOUT = httpx.Timeout(15.0, connect=10.0)
+MAX_CONCURRENT_REQUESTS = 5
+HTTP_LIMITS = httpx.Limits(
+    max_connections=MAX_CONCURRENT_REQUESTS,
+    max_keepalive_connections=MAX_CONCURRENT_REQUESTS,
+)
 VALID_QUERY_PATTERN = re.compile(r"^[a-z0-9-]+$")
 
 RouterPokemon: APIRouter = APIRouter(prefix="/api/pokemon", tags=["Pokemon"])
 
 _pokemon_names_cache: Optional[List[str]] = None
+_pokemon_detail_cache: Dict[str, PokemonDetail] = {}
+
+
+def _cache_pokemon_detail(detail: PokemonDetail) -> PokemonDetail:
+    """Almacena en cache el detalle por ID y nombre para acelerar consultas repetidas."""
+    _pokemon_detail_cache[str(detail.id)] = detail
+    _pokemon_detail_cache[detail.name.lower()] = detail
+    return detail
+
+
+def _detail_to_summary(detail: PokemonDetail) -> PokemonSummary:
+    """Convierte un PokemonDetail en PokemonSummary respetando el contrato del listado."""
+    return PokemonSummary(
+        id=detail.id,
+        name=detail.name,
+        image=detail.image,
+        types=detail.types,
+        height=detail.height,
+        weight=detail.weight,
+    )
 
 
 def _normalize_query(raw_query: str) -> str:
@@ -36,11 +60,14 @@ def _normalize_query(raw_query: str) -> str:
             detail=f"Pokemon '{raw_query.strip()}' no encontrado.",
         )
 
-    if normalized.isdigit() and int(normalized) <= 0:
-        raise HTTPException(
-            status_code=status.HTTP_404_NOT_FOUND,
-            detail=f"Pokemon '{raw_query.strip()}' no encontrado.",
-        )
+    if normalized.isdigit():
+        pokemon_id = int(normalized)
+        if pokemon_id <= 0:
+            raise HTTPException(
+                status_code=status.HTTP_404_NOT_FOUND,
+                detail=f"Pokemon '{raw_query.strip()}' no encontrado.",
+            )
+        return str(pokemon_id)
 
     return normalized
 
@@ -162,7 +189,11 @@ async def _resolve_pokemon_detail(raw_query: str) -> PokemonDetail:
     """Busca un Pokemon por coincidencia exacta (nombre o ID) o prefijo parcial."""
     normalized = _normalize_query(raw_query)
 
-    async with httpx.AsyncClient(timeout=REQUEST_TIMEOUT) as client:
+    cached = _pokemon_detail_cache.get(normalized)
+    if cached is not None:
+        return cached
+
+    async with httpx.AsyncClient(timeout=REQUEST_TIMEOUT, limits=HTTP_LIMITS) as client:
         data = await _fetch_json(
             client,
             f"{POKEAPI_BASE_URL}/{normalized}",
@@ -180,6 +211,9 @@ async def _resolve_pokemon_detail(raw_query: str) -> PokemonDetail:
                 None,
             )
             if matched_name is not None:
+                cached_match = _pokemon_detail_cache.get(matched_name)
+                if cached_match is not None:
+                    return cached_match
                 data = await _fetch_json(
                     client,
                     f"{POKEAPI_BASE_URL}/{matched_name}",
@@ -192,7 +226,7 @@ async def _resolve_pokemon_detail(raw_query: str) -> PokemonDetail:
             detail=f"Pokemon '{raw_query.strip()}' no encontrado.",
         )
 
-    return _parse_pokemon_detail(data)
+    return _cache_pokemon_detail(_parse_pokemon_detail(data))
 
 
 @RouterPokemon.get(
@@ -215,7 +249,7 @@ async def list_pokemon(
     ),
 ) -> List[PokemonSummary]:
     """Devuelve el listado paginado de Pokemon con sus datos basicos desde PokeAPI."""
-    async with httpx.AsyncClient(timeout=REQUEST_TIMEOUT) as client:
+    async with httpx.AsyncClient(timeout=REQUEST_TIMEOUT, limits=HTTP_LIMITS) as client:
         listing = await _fetch_json(
             client,
             POKEAPI_BASE_URL,
@@ -228,6 +262,11 @@ async def list_pokemon(
         semaphore = asyncio.Semaphore(MAX_CONCURRENT_REQUESTS)
 
         async def fetch_entry(entry: Dict[str, Any]) -> Optional[PokemonSummary]:
+            name = str(entry.get("name", "")).strip().lower()
+            cached_detail = _pokemon_detail_cache.get(name) if name else None
+            if cached_detail is not None:
+                return _detail_to_summary(cached_detail)
+
             url = entry.get("url")
             if not url:
                 return None
@@ -235,7 +274,8 @@ async def list_pokemon(
                 detail_data = await _fetch_json(client, str(url), allow_not_found=True)
                 if detail_data is None:
                     return None
-                return _parse_pokemon_summary(detail_data)
+                detail = _cache_pokemon_detail(_parse_pokemon_detail(detail_data))
+                return _detail_to_summary(detail)
 
         fetched = await asyncio.gather(*(fetch_entry(item) for item in entries))
 

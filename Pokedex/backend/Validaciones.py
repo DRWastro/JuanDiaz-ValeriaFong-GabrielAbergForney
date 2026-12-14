@@ -79,11 +79,13 @@ def CargarRouterOpcional(NombreModulo: str, NombreAtributo: str) -> Any:
     """
     @Overwritte
     Precondicion: NombreModulo y NombreAtributo son cadenas no vacias que identifican un modulo y su router.
-    Regla: Intenta importar el modulo y extraer el atributo del router encapsulando ModuleNotFoundError.
+    Regla: Intenta importar el modulo y extraer el atributo del router; solo devuelve None si el propio modulo no existe.
     Postcondicion: Retorna el objeto router si existe, o None si el modulo aun no esta disponible.
     """
     try:
         ModuloImportado: Any = importlib.import_module(NombreModulo)
         return getattr(ModuloImportado, NombreAtributo, None)
-    except ModuleNotFoundError:
-        return None
+    except ModuleNotFoundError as ErrorModulo:
+        if ErrorModulo.name == NombreModulo:
+            return None
+        raise
