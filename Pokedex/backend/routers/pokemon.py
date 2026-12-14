@@ -73,17 +73,17 @@ def _normalize_query(raw_query: str) -> str:
 
 
 def _extract_image(sprites: Dict[str, Any]) -> Optional[str]:
-    """Obtiene la mejor imagen disponible del Pokemon (artwork oficial o sprite)."""
+    """Prioriza el sprite ligero (~1 KB) para carga rapida; cae a artwork oficial si falta."""
+    if sprites.get("front_default"):
+        return sprites["front_default"]
+
     other = sprites.get("other") or {}
     official_artwork = other.get("official-artwork") or {}
     if official_artwork.get("front_default"):
         return official_artwork["front_default"]
 
     home = other.get("home") or {}
-    if home.get("front_default"):
-        return home["front_default"]
-
-    return sprites.get("front_default")
+    return home.get("front_default")
 
 
 def _parse_pokemon_summary(data: Dict[str, Any]) -> PokemonSummary:
