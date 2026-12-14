@@ -18,6 +18,17 @@ const feedback = document.querySelector("#dashboard-feedback");
 let listController = null;
 let detailController = null;
 
+// FastAPI responde 404 con detail "Not Found" cuando la ruta no existe.
+// Eso significa que routers/pokemon.py aún no está en el backend, no que
+// el Pokémon buscado no exista: el mensaje debe decirlo así de claro.
+const MISSING_ROUTER_MESSAGE =
+  "El router de Pokémon aún no está en el backend (la ruta respondió 404). " +
+  "El registro y el login ya funcionan; falta que la Persona 2 suba routers/pokemon.py.";
+
+function isMissingRoute(error) {
+  return error.status === 404 && /not found/i.test(error.message ?? "");
+}
+
 const pagination = initBoxPagination({
   onChange(delta) {
     loadBox(Math.max(0, dashboardState.offset + delta));
@@ -57,8 +68,10 @@ async function loadBox(offset) {
   } catch (error) {
     if (error.name === "AbortError") return;
     setPokemonList([]);
-    paintBox("No se pudo cargar la caja.");
-    showFeedback(feedback, error.message, { isError: true });
+    paintBox(isMissingRoute(error) ? "Caja no disponible todavía." : "No se pudo cargar la caja.");
+    showFeedback(feedback, isMissingRoute(error) ? MISSING_ROUTER_MESSAGE : error.message, {
+      isError: true,
+    });
   }
 }
 
@@ -78,7 +91,13 @@ async function loadDetailForSelected() {
     if (selectedPokemon()?.id === detailed.id) renderPokemonDetail(detailed);
   } catch (error) {
     if (error.name !== "AbortError") {
-      showFeedback(feedback, `No se cargaron los datos completos: ${error.message}`, { isError: true });
+      showFeedback(
+        feedback,
+        isMissingRoute(error)
+          ? MISSING_ROUTER_MESSAGE
+          : `No se cargaron los datos completos: ${error.message}`,
+        { isError: true },
+      );
     }
   }
 }
@@ -112,7 +131,11 @@ async function runSearch(query) {
     paintBox(`Sin resultados para “${query}”.`);
     showFeedback(
       feedback,
-      error.status === 404 ? `No se encontró ningún Pokémon llamado “${query}”.` : error.message,
+      isMissingRoute(error)
+        ? MISSING_ROUTER_MESSAGE
+        : error.status === 404
+          ? `No se encontró ningún Pokémon llamado “${query}”.`
+          : error.message,
       { isError: true },
     );
   }
