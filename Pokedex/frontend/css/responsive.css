@@ -1,0 +1,129 @@
+@media (max-width: 1200px) {
+  .trainer-strip__hint { display: none; }
+}
+
+@media (max-width: 900px) {
+  body { padding: 8px; place-items: start center; }
+  .gba { grid-template-columns: 92px minmax(0, 1fr) 92px; gap: 8px; padding: 20px 12px 28px; border-radius: 22px 22px 64px 22px; }
+  .gba__controls { min-height: 340px; gap: 38px; }
+  .dpad { width: 88px; height: 88px; }
+  .dpad > * { width: 30px; height: 30px; }
+  .dpad__up, .dpad__down, .dpad__center { left: 29px; }
+  .dpad__left, .dpad__right, .dpad__center { top: 29px; }
+  .action-buttons { width: 92px; height: 78px; }
+  .action-buttons__button { width: 44px; height: 44px; font-size: 1rem; }
+  .gba__speaker span { width: 48px; }
+  .gba__screen { height: calc(100dvh - 96px); min-height: 520px; }
+  .pokedex-layout { grid-template-columns: 210px minmax(0, 1fr); }
+  .pokemon-grid { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+}
+
+@media (max-width: 640px) {
+  /* En móvil la consola se convierte en una Game Boy Advance SP:
+     tapa superior con la pantalla, bisagra central y base inferior
+     con cruceta a la izquierda y botones A/B a la derecha. */
+  body { padding: 6px; place-items: start center; }
+  .gba {
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: auto auto;
+    gap: 0 12px;
+    padding: 16px 16px 66px;
+    border-width: 4px;
+    border-radius: 20px 20px 26px 26px;
+  }
+  .gba__led { top: 22px; right: 24px; width: 12px; height: 12px; z-index: 3; }
+
+  /* Tapa: pantalla a todo el ancho */
+  .gba__screen-bezel {
+    position: relative;
+    grid-column: 1 / -1;
+    grid-row: 1;
+    margin-bottom: 30px;
+    padding: 12px 12px 6px;
+    border-radius: 14px;
+  }
+  /* Bisagra de la SP */
+  .gba__screen-bezel::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    top: calc(100% + 7px);
+    width: 76%;
+    height: 17px;
+    transform: translateX(-50%);
+    border: 3px solid #2d174d;
+    border-radius: 9px;
+    background:
+      repeating-linear-gradient(90deg, transparent 0 52px, rgba(0,0,0,.45) 52px 56px),
+      linear-gradient(#9a6fd1, #6d3fa3 45%, #3d2066);
+    box-shadow: 0 4px 8px rgba(0,0,0,.35), inset 0 2px 0 rgba(255,255,255,.4);
+  }
+  .gba__screen { height: calc(100dvh - 316px); min-height: 400px; }
+  .gba__brand { font-size: .7rem; }
+
+  /* Base: controles debajo de la bisagra */
+  .gba__controls {
+    grid-row: 2;
+    min-height: 128px;
+    justify-content: flex-start;
+    padding-top: 8px;
+    gap: 18px;
+  }
+  .gba__controls--left { grid-column: 1; align-items: flex-start; padding-left: 8px; }
+  .gba__controls--right { grid-column: 2; align-items: flex-end; padding-right: 8px; }
+
+  .dpad { width: 92px; height: 92px; }
+  .dpad > * { width: 32px; height: 32px; }
+  .dpad__up, .dpad__down, .dpad__center { left: 30px; }
+  .dpad__left, .dpad__right, .dpad__center { top: 30px; }
+
+  .action-buttons { width: 108px; height: 88px; }
+  .action-buttons__button { width: 52px; height: 52px; font-size: 1.1rem; }
+
+  /* Start/Select centrados en la base, como en la SP */
+  .gba__pills {
+    position: absolute;
+    left: 50%;
+    bottom: 20px;
+    transform: translateX(-50%);
+  }
+  .gba__pill { width: 38px; height: 12px; }
+
+  /* Altavoz en la esquina inferior de la base */
+  .gba__speaker {
+    position: absolute;
+    right: 22px;
+    bottom: 14px;
+    gap: 5px;
+  }
+  .gba__speaker span { width: 42px; height: 5px; }
+
+  .screen--auth, .screen--dashboard { padding: 10px; gap: 10px; }
+  .auth-header { padding: 12px 8px; }
+  .auth-header h1 { font-size: 1.65rem; }
+  .auth-header__subtitle { font-size: .82rem; }
+  .auth-tabs__button { padding: .65rem .25rem; font-size: .72rem; }
+  .auth-panel, .session-card { padding: 14px 12px; }
+  .auth-form__row { grid-template-columns: 1fr; }
+
+  .box-header { grid-template-columns: 1fr 1fr; gap: 6px; }
+  .box-header__title { grid-column: 1 / -1; grid-row: 1; }
+  .box-header__tab { padding: 7px 4px; font-size: .64rem; }
+  .trainer-strip { padding: 6px 8px; font-size: .76rem; }
+  .search-bar { padding: 6px; gap: 6px; }
+  .search-bar__label { display: none; }
+  .search-bar__input { padding: .58rem .6rem; font-size: .85rem; }
+  .search-bar__clear { padding: 0 8px; font-size: .72rem; }
+
+  .pokedex-layout { display: flex; flex-direction: column; overflow: auto; }
+  .pokemon-detail, .pokemon-box { flex: none; }
+  .pokemon-detail { overflow: visible; padding: 10px; }
+  .pokemon-detail__sprite-wrap { min-height: 104px; }
+  .pokemon-detail__sprite { width: 92px; height: 92px; }
+  .pokemon-detail__name { font-size: 1.25rem; }
+  .pokemon-box { height: 460px; min-height: 0; padding: 8px; }
+  .pokemon-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+  .pokemon-card { min-height: 82px; padding: 6px 2px; }
+  .pokemon-card__image { width: 48px; height: 48px; }
+  .pokemon-card__name { font-size: .58rem; }
+}
