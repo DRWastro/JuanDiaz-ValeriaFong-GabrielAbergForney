@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pokédex LeafGreen · Acceso</title>
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/gba-frame.css">
+  <link rel="stylesheet" href="css/auth.css">
+  <link rel="stylesheet" href="css/music-toggle.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+  <main class="gba" aria-label="Consola Game Boy Advance">
+    <div class="gba__led" aria-hidden="true"></div>
+    <button class="music-toggle" id="music-toggle" type="button" aria-pressed="true">♪ MÚSICA ON</button>
+    <section class="gba__controls gba__controls--left" aria-label="Cruceta decorativa">
+      <div class="dpad" aria-hidden="true">
+        <span class="dpad__up"></span><span class="dpad__left"></span>
+        <span class="dpad__center"></span><span class="dpad__right"></span>
+        <span class="dpad__down"></span>
+      </div>
+      <div class="gba__pills" aria-hidden="true"><span class="gba__pill"></span><span class="gba__pill"></span></div>
+    </section>
+
+    <section class="gba__screen-bezel">
+      <div class="gba__screen screen screen--auth">
+        <header class="auth-header">
+          <p class="auth-header__kicker">POKéDEX · LEAFGREEN</p>
+          <h1>Trainer Card</h1>
+          <p class="auth-header__subtitle">Registra tu partida o continúa tu aventura.</p>
+        </header>
+
+        <div class="auth-tabs" role="tablist" aria-label="Acceso">
+          <button class="auth-tabs__button is-active" id="tab-login" type="button" role="tab" aria-selected="true" aria-controls="panel-login" data-auth-tab="login">INICIAR SESIÓN</button>
+          <button class="auth-tabs__button" id="tab-register" type="button" role="tab" aria-selected="false" aria-controls="panel-register" data-auth-tab="register">REGISTRO</button>
+        </div>
+
+        <p class="feedback" id="auth-feedback" role="alert" aria-live="polite" hidden></p>
+
+        <section class="session-card" id="session-card" hidden>
+          <p class="session-card__label">PARTIDA GUARDADA</p>
+          <p class="session-card__trainer" id="session-trainer"></p>
+          <div class="session-card__actions">
+            <a class="game-button game-button--primary" href="dashboard.html">CONTINUAR ▶</a>
+            <button class="game-button" id="session-logout" type="button">BORRAR SESIÓN</button>
+          </div>
+        </section>
+
+        <section class="auth-panel" id="panel-login" role="tabpanel" aria-labelledby="tab-login">
+          <form class="auth-form" id="login-form" novalidate>
+            <label class="field">
+              <span class="field__label">Correo electrónico</span>
+              <input class="field__input" id="login-email" name="email" type="email" autocomplete="email" required placeholder="entrenador@ejemplo.com">
+              <span class="field__error" data-error-for="login-email"></span>
+            </label>
+            <label class="field">
+              <span class="field__label">Contraseña</span>
+              <input class="field__input" id="login-password" name="password" type="password" autocomplete="current-password" required placeholder="••••••••">
+              <span class="field__error" data-error-for="login-password"></span>
+            </label>
+            <button class="game-button game-button--primary auth-form__submit" type="submit">▶ ENTRAR A LA POKéDEX</button>
+          </form>
+        </section>
+
+        <section class="auth-panel" id="panel-register" role="tabpanel" aria-labelledby="tab-register" hidden>
+          <form class="auth-form" id="register-form" novalidate>
+            <div class="auth-form__row">
+              <label class="field">
+                <span class="field__label">Nombre</span>
+                <input class="field__input" id="register-first-name" name="first_name" type="text" autocomplete="given-name" required placeholder="Leaf">
+                <span class="field__error" data-error-for="register-first-name"></span>
+              </label>
+              <label class="field">
+                <span class="field__label">Apellido</span>
+                <input class="field__input" id="register-last-name" name="last_name" type="text" autocomplete="family-name" required placeholder="Verde">
+                <span class="field__error" data-error-for="register-last-name"></span>
+              </label>
+            </div>
+            <label class="field">
+              <span class="field__label">Correo electrónico</span>
+              <input class="field__input" id="register-email" name="email" type="email" autocomplete="email" required placeholder="entrenador@ejemplo.com">
+              <span class="field__error" data-error-for="register-email"></span>
+            </label>
+            <div class="auth-form__row">
+              <label class="field">
+                <span class="field__label">Contraseña</span>
+                <input class="field__input" id="register-password" name="password" type="password" autocomplete="new-password" minlength="6" required placeholder="Mínimo 6 caracteres">
+                <span class="field__error" data-error-for="register-password"></span>
+              </label>
+              <label class="field">
+                <span class="field__label">Confirmar contraseña</span>
+                <input class="field__input" id="register-confirm-password" name="confirm_password" type="password" autocomplete="new-password" minlength="6" required placeholder="Repite la contraseña">
+                <span class="field__error" data-error-for="register-confirm-password"></span>
+              </label>
+            </div>
+            <button class="game-button game-button--primary auth-form__submit" type="submit">▶ CREAR ENTRENADOR</button>
+          </form>
+        </section>
+
+        <footer class="screen-footer"><span>A · CONFIRMAR</span><span>BACKEND · FASTAPI</span></footer>
+      </div>
+      <p class="gba__brand">GAME BOY <span>ADVANCE</span></p>
+    </section>
+
+    <section class="gba__controls gba__controls--right" aria-label="Botones decorativos">
+      <div class="action-buttons" aria-hidden="true">
+        <span class="action-buttons__button action-buttons__button--b">B</span>
+        <span class="action-buttons__button action-buttons__button--a">A</span>
+      </div>
+      <div class="gba__speaker" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+    </section>
+  </main>
+  <script type="module" src="js/auth/auth-page.js"></script>
+</body>
+</html>
