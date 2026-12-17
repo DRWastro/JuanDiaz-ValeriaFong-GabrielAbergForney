@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pokédex LeafGreen · PC Box</title>
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/gba-frame.css">
+  <link rel="stylesheet" href="css/dashboard.css">
+  <link rel="stylesheet" href="css/pokemon-detail.css">
+  <link rel="stylesheet" href="css/pokemon-grid.css">
+  <link rel="stylesheet" href="css/music-toggle.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+  <main class="gba" aria-label="Consola Game Boy Advance">
+    <div class="gba__led" aria-hidden="true"></div>
+    <button class="music-toggle" id="music-toggle" type="button" aria-pressed="true">♪ MÚSICA ON</button>
+
+    <section class="gba__controls gba__controls--left" aria-label="Cruceta para navegar la caja">
+      <div class="dpad dpad--interactive">
+        <button class="dpad__button dpad__up" type="button" data-gba-move="up" aria-label="Mover selección arriba"></button>
+        <button class="dpad__button dpad__left" type="button" data-gba-move="left" aria-label="Mover selección a la izquierda"></button>
+        <span class="dpad__center" aria-hidden="true"></span>
+        <button class="dpad__button dpad__right" type="button" data-gba-move="right" aria-label="Mover selección a la derecha"></button>
+        <button class="dpad__button dpad__down" type="button" data-gba-move="down" aria-label="Mover selección abajo"></button>
+      </div>
+      <div class="gba__pills" aria-hidden="true"><span class="gba__pill"></span><span class="gba__pill"></span></div>
+    </section>
+
+    <section class="gba__screen-bezel">
+      <div class="gba__screen screen screen--dashboard">
+        <header class="box-header">
+          <div class="box-header__tab box-header__tab--party">PARTY POKéMON</div>
+          <div class="box-header__title">
+            <button class="box-header__arrow" id="box-previous" type="button" aria-label="Caja anterior">◀</button>
+            <h1 id="box-range">1–30</h1>
+            <button class="box-header__arrow" id="box-next" type="button" aria-label="Caja siguiente">▶</button>
+          </div>
+          <button class="box-header__tab box-header__tab--close" id="logout-button" type="button">CLOSE BOX</button>
+        </header>
+
+        <div class="trainer-strip">
+          <span class="trainer-strip__label">TRAINER</span>
+          <strong id="trainer-name">—</strong>
+          <span class="trainer-strip__hint">Cruceta / flechas para moverte · A para ver datos · B para limpiar</span>
+        </div>
+
+        <form class="search-bar" id="search-form" role="search">
+          <label class="search-bar__label" for="search-input">BUSCAR</label>
+          <input class="search-bar__input" id="search-input" type="search" autocomplete="off" placeholder="Nombre o ID · ej. pikachu o 25">
+          <button class="search-bar__clear" id="search-clear" type="button" hidden>LIMPIAR</button>
+        </form>
+
+        <p class="feedback" id="dashboard-feedback" role="alert" aria-live="polite" hidden></p>
+
+        <div class="pokedex-layout">
+          <aside class="pokemon-detail" id="pokemon-detail" aria-live="polite">
+            <div class="pokemon-detail__header">
+              <span>PkMn DATA</span>
+              <span id="detail-id">No.???</span>
+            </div>
+            <div class="pokemon-detail__sprite-wrap">
+              <img class="pokemon-detail__sprite" id="detail-image" alt="" hidden>
+              <p class="pokemon-detail__empty" id="detail-empty">Selecciona un Pokémon de la caja.</p>
+            </div>
+            <h2 class="pokemon-detail__name" id="detail-name">—</h2>
+            <div class="pokemon-detail__types" id="detail-types"></div>
+            <dl class="pokemon-detail__facts">
+              <div><dt>ALTURA</dt><dd id="detail-height">—</dd></div>
+              <div><dt>PESO</dt><dd id="detail-weight">—</dd></div>
+            </dl>
+            <section class="pokemon-detail__section">
+              <h3>HABILIDADES</h3>
+              <ul class="pokemon-detail__abilities" id="detail-abilities"></ul>
+            </section>
+            <section class="pokemon-detail__section">
+              <h3>STATS</h3>
+              <div class="pokemon-detail__stats" id="detail-stats"></div>
+            </section>
+          </aside>
+
+          <section class="pokemon-box" aria-label="Caja de Pokémon">
+            <div class="pokemon-grid" id="pokemon-grid"></div>
+            <p class="pokemon-box__status" id="grid-status">Cargando caja…</p>
+          </section>
+        </div>
+      </div>
+      <p class="gba__brand">GAME BOY <span>ADVANCE</span></p>
+    </section>
+
+    <section class="gba__controls gba__controls--right" aria-label="Botones A y B">
+      <div class="action-buttons">
+        <button class="action-buttons__button action-buttons__button--b" id="gba-button-b" type="button" aria-label="Botón B: limpiar búsqueda">B</button>
+        <button class="action-buttons__button action-buttons__button--a" id="gba-button-a" type="button" aria-label="Botón A: cargar datos del Pokémon seleccionado">A</button>
+      </div>
+      <div class="gba__speaker" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+    </section>
+  </main>
+  <script type="module" src="js/dashboard/dashboard-page.js"></script>
+</body>
+</html>

@@ -1,0 +1,88 @@
+:root {
+  --gba-purple: #6d3fa3;
+  --gba-purple-dark: #3d2066;
+  --gba-purple-light: #9a6fd1;
+  --screen-cream: #f8f3d8;
+  --screen-paper: #fffbe8;
+  --leaf-dark: #204030;
+  --leaf: #386850;
+  --leaf-mid: #68a068;
+  --leaf-pale: #d8e8b0;
+  --leaf-soft: #eef3cf;
+  --ink: #243428;
+  --danger: #a83232;
+  --danger-bg: #fbe3d8;
+  --success-bg: #dff0c8;
+  --pixel-shadow: 0 3px 0 rgba(32, 64, 48, .35);
+  font-family: "Courier New", ui-monospace, monospace;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 18px;
+  color: var(--ink);
+  background:
+    radial-gradient(circle at 20% 15%, rgba(154, 111, 209, .35), transparent 34rem),
+    radial-gradient(circle at 85% 90%, rgba(104, 160, 104, .28), transparent 30rem),
+    #191423;
+}
+
+button, input { font: inherit; }
+button { cursor: pointer; }
+[hidden] { display: none !important; }
+
+.screen {
+  background:
+    linear-gradient(rgba(255,255,255,.28), rgba(255,255,255,0)),
+    repeating-linear-gradient(0deg, rgba(56,104,80,.045) 0 2px, transparent 2px 4px),
+    var(--screen-cream);
+}
+
+.game-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .5rem;
+  padding: .72rem 1rem;
+  border: 3px solid var(--leaf-dark);
+  border-radius: 4px;
+  background: var(--screen-paper);
+  color: var(--leaf-dark);
+  font-weight: 700;
+  letter-spacing: .04em;
+  text-decoration: none;
+  box-shadow: var(--pixel-shadow);
+}
+.game-button:hover, .game-button:focus-visible { background: var(--leaf-pale); outline: 3px solid #fff; outline-offset: 1px; }
+.game-button:active { transform: translateY(2px); box-shadow: 0 1px 0 rgba(32,64,48,.35); }
+.game-button--primary { background: var(--leaf); color: #fff; }
+.game-button--primary:hover, .game-button--primary:focus-visible { background: var(--leaf-dark); color: #fff; }
+.game-button[disabled] { opacity: .62; cursor: wait; transform: none; }
+
+.feedback {
+  margin: 0;
+  padding: .7rem .85rem;
+  border: 3px solid var(--leaf-dark);
+  border-radius: 4px;
+  background: var(--success-bg);
+  color: var(--leaf-dark);
+  font-weight: 700;
+  line-height: 1.35;
+}
+.feedback--error { border-color: var(--danger); background: var(--danger-bg); color: #6d1d1d; }
+
+.screen-footer {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-top: .35rem;
+  color: var(--leaf);
+  font-size: .72rem;
+  font-weight: 700;
+  letter-spacing: .12em;
+}
