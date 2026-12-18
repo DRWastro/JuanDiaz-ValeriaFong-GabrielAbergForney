@@ -1,23 +1,25 @@
 .gba {
   position: relative;
-  width: min(1280px, 100%);
+  width: 100%;
+  min-height: 100vh;
+  height: 100dvh;
   display: grid;
-  grid-template-columns: 150px minmax(0, 1fr) 150px;
+  grid-template-columns: 108px minmax(0, 1fr) 108px;
   align-items: center;
-  gap: clamp(10px, 2vw, 28px);
-  padding: clamp(22px, 3.5vw, 46px) clamp(16px, 3vw, 42px);
+  gap: 8px;
+  padding: 10px 8px;
   border: 5px solid #24113f;
-  border-radius: 28px 28px 92px 28px;
+  border-radius: 0;
   background:
     radial-gradient(circle at 18% 8%, rgba(255,255,255,.34), transparent 22rem),
     linear-gradient(145deg, var(--gba-purple-light), var(--gba-purple) 42%, #552d86 78%, var(--gba-purple-dark));
-  box-shadow: inset 0 3px 0 rgba(255,255,255,.35), inset 0 -12px 24px rgba(0,0,0,.28), 0 28px 60px rgba(0,0,0,.5);
+  box-shadow: inset 0 3px 0 rgba(255,255,255,.35), inset 0 -12px 24px rgba(0,0,0,.28);
 }
 
 .gba__led {
   position: absolute;
-  top: 8.5%;
-  right: 12.5%;
+  top: 26px;
+  right: 24px;
   width: 15px;
   height: 15px;
   border: 3px solid #2d174d;
@@ -33,28 +35,28 @@
   align-items: center;
   justify-content: center;
   gap: 54px;
-  min-height: 430px;
+  min-height: 0;
 }
 
 .dpad {
   position: relative;
-  width: 118px;
-  height: 118px;
+  width: 96px;
+  height: 96px;
   filter: drop-shadow(0 6px 0 rgba(0,0,0,.28));
 }
 .dpad > * {
   position: absolute;
-  width: 40px;
-  height: 40px;
+  width: 32px;
+  height: 32px;
   border: 0;
   background: #55505f;
   box-shadow: inset 0 3px 0 rgba(255,255,255,.22), inset 0 -4px 0 rgba(0,0,0,.28);
 }
-.dpad__up { left: 39px; top: 0; border-radius: 7px 7px 0 0; }
-.dpad__down { left: 39px; bottom: 0; border-radius: 0 0 7px 7px; }
-.dpad__left { left: 0; top: 39px; border-radius: 7px 0 0 7px; }
-.dpad__right { right: 0; top: 39px; border-radius: 0 7px 7px 0; }
-.dpad__center { left: 39px; top: 39px; }
+.dpad__up { left: 32px; top: 0; border-radius: 7px 7px 0 0; }
+.dpad__down { left: 32px; bottom: 0; border-radius: 0 0 7px 7px; }
+.dpad__left { left: 0; top: 32px; border-radius: 7px 0 0 7px; }
+.dpad__right { right: 0; top: 32px; border-radius: 0 7px 7px 0; }
+.dpad__center { left: 32px; top: 32px; }
 .dpad__center::after {
   content: "";
   position: absolute;
@@ -76,16 +78,21 @@
 }
 
 .gba__screen-bezel {
-  padding: clamp(14px, 2.2vw, 28px) clamp(14px, 2.2vw, 28px) 8px;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-height: 0;
+  padding: 8px 8px 4px;
   border: 4px solid #15121d;
-  border-radius: 18px 18px 54px 18px;
+  border-radius: 14px 14px 36px 14px;
   background: linear-gradient(160deg, #393645, #17141f 65%);
   box-shadow: inset 0 2px 0 rgba(255,255,255,.2), 0 8px 18px rgba(0,0,0,.35);
 }
 
 .gba__screen {
-  height: min(715px, calc(100vh - 110px));
-  min-height: 540px;
+  flex: 1;
+  height: auto;
+  min-height: 0;
   overflow: auto;
   border: 3px solid #0d0b12;
   border-radius: 6px;
@@ -104,13 +111,13 @@
 }
 .gba__brand span { color: #fff; }
 
-.action-buttons { position: relative; width: 132px; height: 104px; }
+.action-buttons { position: relative; width: 104px; height: 86px; }
 .action-buttons__button {
   position: absolute;
   display: grid;
   place-items: center;
-  width: 58px;
-  height: 58px;
+  width: 48px;
+  height: 48px;
   border: 4px solid #33204f;
   border-radius: 50%;
   background: radial-gradient(circle at 32% 26%, #c9c2d6, #777080 58%, #4e495a);

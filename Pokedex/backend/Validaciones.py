@@ -1,4 +1,5 @@
 import importlib
+import re
 from typing import Any, Dict, Optional
 
 
@@ -6,13 +7,14 @@ def ValidarTextoObligatorio(
     ValorTexto: Optional[str],
     NombreCampo: str,
     LongitudMinima: int = 1,
+    LongitudMaxima: Optional[int] = None,
 ) -> str:
     """
     @Overwritte
     Precondicion: ValorTexto puede ser str o None; NombreCampo identifica el campo validado;
     LongitudMinima es un entero mayor o igual a 1.
     Regla: Verifica que ValorTexto no sea None, no este vacio ni compuesto solo por espacios,
-    y que su longitud tras recortar bordes cumpla LongitudMinima.
+    y que su longitud tras recortar bordes cumpla LongitudMinima y opcionalmente LongitudMaxima.
     Postcondicion: Retorna el texto limpio (sin espacios extremos) si es valido; de lo
     contrario lanza ValueError con un mensaje descriptivo.
     """
@@ -26,7 +28,29 @@ def ValidarTextoObligatorio(
             f"El campo {NombreCampo} debe tener al menos {LongitudMinima} caracteres."
         )
 
+    if LongitudMaxima is not None and len(TextoLimpio) > LongitudMaxima:
+        raise ValueError(
+            f"El campo {NombreCampo} debe tener maximo {LongitudMaxima} caracteres."
+        )
+
     return TextoLimpio
+
+
+def ValidarFortalezaContrasena(Contrasena: str) -> bool:
+    """
+    @Overwritte
+    Precondicion: Contrasena es una cadena de texto.
+    Regla: Exige al menos 1 mayuscula, 1 minuscula y 2 caracteres especiales.
+    Postcondicion: Retorna True si cumple las reglas; de lo contrario lanza ValueError.
+    """
+    if not re.search(r"[A-Z]", Contrasena):
+        raise ValueError("La contrasena debe incluir al menos 1 mayuscula.")
+    if not re.search(r"[a-z]", Contrasena):
+        raise ValueError("La contrasena debe incluir al menos 1 minuscula.")
+    CaracteresEspeciales = re.findall(r"[^A-Za-z0-9\s]", Contrasena)
+    if len(CaracteresEspeciales) < 2:
+        raise ValueError("La contrasena debe incluir al menos 2 caracteres especiales.")
+    return True
 
 
 def ValidarCoincidenciaContrasenas(

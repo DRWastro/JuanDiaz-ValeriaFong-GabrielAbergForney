@@ -3,16 +3,18 @@
   top: 16px;
   left: 16px;
   z-index: 5;
-  padding: 6px 9px;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  padding: 0;
   border: 3px solid #2d174d;
   border-radius: 999px;
   background: rgba(255, 251, 232, .92);
   color: var(--leaf-dark);
-  font-size: .66rem;
-  font-weight: 700;
-  letter-spacing: .08em;
   box-shadow: 0 3px 0 rgba(0, 0, 0, .3);
 }
+.music-toggle svg { display: block; width: 20px; height: 20px; }
 .music-toggle:hover, .music-toggle:focus-visible {
   background: var(--leaf-pale);
   outline: 3px solid #fff;
@@ -23,5 +25,6 @@
 
 @media (max-width: 640px) {
   /* En la SP va en la base, debajo de la cruceta */
-  .music-toggle { top: auto; bottom: 14px; left: 16px; font-size: .6rem; }
+  .music-toggle { top: auto; bottom: 14px; left: 16px; width: 36px; height: 36px; }
+  .music-toggle svg { width: 18px; height: 18px; }
 }

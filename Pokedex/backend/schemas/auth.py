@@ -1,7 +1,11 @@
 from typing import Optional
 from pydantic import BaseModel, EmailStr, model_validator
 
-from Validaciones import ValidarCoincidenciaContrasenas, ValidarTextoObligatorio
+from Validaciones import (
+    ValidarCoincidenciaContrasenas,
+    ValidarFortalezaContrasena,
+    ValidarTextoObligatorio,
+)
 
 
 class EsquemaRegistro(BaseModel):
@@ -24,16 +28,17 @@ class EsquemaRegistro(BaseModel):
             raise ValueError("La contrasena y su confirmacion son obligatorias.")
 
         self.first_name = ValidarTextoObligatorio(
-            self.first_name, "first_name", LongitudMinima=1
+            self.first_name, "first_name", LongitudMinima=1, LongitudMaxima=15
         )
         self.last_name = ValidarTextoObligatorio(
-            self.last_name, "last_name", LongitudMinima=1
+            self.last_name, "last_name", LongitudMinima=1, LongitudMaxima=15
         )
         self.email = ValidarTextoObligatorio(
             str(self.email), "email", LongitudMinima=1
         ).lower()
 
         ValidarTextoObligatorio(self.password, "password", LongitudMinima=6)
+        ValidarFortalezaContrasena(self.password)
         ValidarCoincidenciaContrasenas(self.password, self.confirm_password)
         return self
 

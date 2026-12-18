@@ -10,7 +10,11 @@ from schemas.auth import (
     EsquemaRespuestaRegistro,
     EsquemaUsuarioSalida,
 )
-from Validaciones import ValidarCoincidenciaContrasenas, ValidarTextoObligatorio
+from Validaciones import (
+    ValidarCoincidenciaContrasenas,
+    ValidarFortalezaContrasena,
+    ValidarTextoObligatorio,
+)
 
 RouterAuth: APIRouter = APIRouter(prefix="/api/auth", tags=["Autenticacion"])
 
@@ -29,10 +33,10 @@ def RegistrarUsuario(DatosRegistro: EsquemaRegistro) -> EsquemaRespuestaRegistro
     """
     try:
         NombreLimpio: str = ValidarTextoObligatorio(
-            DatosRegistro.first_name, "first_name", LongitudMinima=1
+            DatosRegistro.first_name, "first_name", LongitudMinima=1, LongitudMaxima=15
         )
         ApellidoLimpio: str = ValidarTextoObligatorio(
-            DatosRegistro.last_name, "last_name", LongitudMinima=1
+            DatosRegistro.last_name, "last_name", LongitudMinima=1, LongitudMaxima=15
         )
         CorreoLimpio: str = ValidarTextoObligatorio(
             str(DatosRegistro.email), "email", LongitudMinima=1
@@ -40,6 +44,7 @@ def RegistrarUsuario(DatosRegistro: EsquemaRegistro) -> EsquemaRespuestaRegistro
         ContrasenaLimpia: str = ValidarTextoObligatorio(
             DatosRegistro.password, "password", LongitudMinima=6
         )
+        ValidarFortalezaContrasena(ContrasenaLimpia)
         ConfirmacionLimpia: str = ValidarTextoObligatorio(
             DatosRegistro.confirm_password, "confirm_password", LongitudMinima=6
         )

@@ -31,7 +31,6 @@
     <section class="gba__screen-bezel">
       <div class="gba__screen screen screen--dashboard">
         <header class="box-header">
-          <div class="box-header__tab box-header__tab--party">PARTY POKéMON</div>
           <div class="box-header__title">
             <button class="box-header__arrow" id="box-previous" type="button" aria-label="Caja anterior">◀</button>
             <h1 id="box-range">1–30</h1>
@@ -39,12 +38,6 @@
           </div>
           <button class="box-header__tab box-header__tab--close" id="logout-button" type="button">CLOSE BOX</button>
         </header>
-
-        <div class="trainer-strip">
-          <span class="trainer-strip__label">TRAINER</span>
-          <strong id="trainer-name">—</strong>
-          <span class="trainer-strip__hint">Cruceta / flechas para moverte · A para ver datos · B para limpiar</span>
-        </div>
 
         <form class="search-bar" id="search-form" role="search">
           <label class="search-bar__label" for="search-input">BUSCAR</label>
@@ -56,11 +49,8 @@
 
         <div class="pokedex-layout">
           <aside class="pokemon-detail" id="pokemon-detail" aria-live="polite">
-            <div class="pokemon-detail__header">
-              <span>PkMn DATA</span>
-              <span id="detail-id">No.???</span>
-            </div>
             <div class="pokemon-detail__sprite-wrap">
+              <span class="pokemon-detail__id" id="detail-id">No.???</span>
               <img class="pokemon-detail__sprite" id="detail-image" alt="" hidden>
               <p class="pokemon-detail__empty" id="detail-empty">Selecciona un Pokémon de la caja.</p>
             </div>

@@ -7,6 +7,9 @@ export function requireSession() {
     window.location.replace("index.html");
     return null;
   }
-  document.querySelector("#trainer-name").textContent = trainerDisplayName(session);
+  const trainerName = document.querySelector("#trainer-name");
+  if (trainerName) {
+    trainerName.textContent = trainerDisplayName(session);
+  }
   return session;
 }

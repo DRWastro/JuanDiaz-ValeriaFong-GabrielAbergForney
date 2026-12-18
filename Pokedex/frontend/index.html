@@ -68,12 +68,12 @@
             <div class="auth-form__row">
               <label class="field">
                 <span class="field__label">Nombre</span>
-                <input class="field__input" id="register-first-name" name="first_name" type="text" autocomplete="given-name" required placeholder="Leaf">
+                <input class="field__input" id="register-first-name" name="first_name" type="text" autocomplete="given-name" maxlength="15" required placeholder="Leaf">
                 <span class="field__error" data-error-for="register-first-name"></span>
               </label>
               <label class="field">
                 <span class="field__label">Apellido</span>
-                <input class="field__input" id="register-last-name" name="last_name" type="text" autocomplete="family-name" required placeholder="Verde">
+                <input class="field__input" id="register-last-name" name="last_name" type="text" autocomplete="family-name" maxlength="15" required placeholder="Verde">
                 <span class="field__error" data-error-for="register-last-name"></span>
               </label>
             </div>
@@ -85,7 +85,7 @@
             <div class="auth-form__row">
               <label class="field">
                 <span class="field__label">Contraseña</span>
-                <input class="field__input" id="register-password" name="password" type="password" autocomplete="new-password" minlength="6" required placeholder="Mínimo 6 caracteres">
+                <input class="field__input" id="register-password" name="password" type="password" autocomplete="new-password" minlength="6" required placeholder="1 mayús., 1 minús., 2 especiales">
                 <span class="field__error" data-error-for="register-password"></span>
               </label>
               <label class="field">
@@ -97,8 +97,6 @@
             <button class="game-button game-button--primary auth-form__submit" type="submit">▶ CREAR ENTRENADOR</button>
           </form>
         </section>
-
-        <footer class="screen-footer"><span>A · CONFIRMAR</span><span>BACKEND · FASTAPI</span></footer>
       </div>
       <p class="gba__brand">GAME BOY <span>ADVANCE</span></p>
     </section>
